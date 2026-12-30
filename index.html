@@ -180,6 +180,7 @@ html{background:#e9e4f5}
 .kw-highlight-blue{font-weight:900;color:#2563eb;background:rgba(59,130,246,0.15);padding:0 3px;border-radius:3px}
 .kw-highlight-red{font-weight:900;color:#dc2626;background:rgba(239,68,68,0.18);padding:0 3px;border-radius:3px}
 .kw-highlight-orange{font-weight:900;color:#ea580c;background:rgba(251,146,60,0.22);padding:0 3px;border-radius:3px}
+.kw-prepaid{font-weight:900;color:#fff;background:#2563eb;padding:1px 5px;border-radius:4px}
 /* 지역 태그 (클릭해서 필터) */
 .region-tag{display:inline-block;background:#dbeafe;color:#2563eb;padding:4px 12px;border-radius:14px;margin-right:5px;margin-bottom:5px;font-weight:800;cursor:pointer;font-size:13px;transition:all 0.15s;border:1.5px solid #93c5fd}
 .region-tag:hover{background:#bfdbfe}
@@ -711,6 +712,11 @@ function renderHcall(r){
   }
   const plain=(r && r.h)?String(r.h).trim():'';
   return (plain && plain!=='-')?highlightKeywords(escapeHtml(plain)):'<span class="ritem-empty">- 내용 없음 -</span>';
+}
+
+// 비고란 전용: 기본 강조 + '선수금' 파란 배경
+function highlightBigo(escapedText){
+  return highlightKeywords(escapedText).replace(/선\s*수\s*금/g,m=>`<strong class="kw-prepaid">${m}</strong>`);
 }
 
 function highlightKeywords(escapedText){
@@ -1336,7 +1342,7 @@ function renderDayView(dateStr,recs){
     const payMb=memoBadgeFor(sp.pay);
     const hasBigo=r.b&&String(r.b).trim()&&r.b!=='-';
     const bigoText=hasBigo?cleanBigo(r.b):'';
-    const bigoRow=`<div class="ritem-bigo">${noteMb?noteMb+' ':''}📝 ${hasBigo?highlightKeywords(escapeHtml(bigoText)):'<span class="ritem-empty">- 내용 없음 -</span>'}</div>`;
+    const bigoRow=`<div class="ritem-bigo">${noteMb?noteMb+' ':''}📝 ${hasBigo?highlightBigo(escapeHtml(bigoText)):'<span class="ritem-empty">- 내용 없음 -</span>'}</div>`;
 
     return `<li class="ritem">
       <div class="${mainRowClass}">
@@ -1614,7 +1620,7 @@ function renderCard(c,perms,searchQuery){
         const sp=splitMemos(r);
         const noteMb=has('비고')?memoBadgeFor(sp.note):'';   // 비고 쪽 메모 → 연필 앞
         const payMb=has('비고')?memoBadgeFor(sp.pay):'';     // 금액 쪽 메모 → 계좌 앞
-        const bigoRow=has('비고')?`<div class="ritem-bigo">${noteMb?noteMb+' ':''}📝 ${hasBigo?highlightKeywords(escapeHtml(bigoText)):'<span class="ritem-empty">- 내용 없음 -</span>'}</div>`:'';
+        const bigoRow=has('비고')?`<div class="ritem-bigo">${noteMb?noteMb+' ':''}📝 ${hasBigo?highlightBigo(escapeHtml(bigoText)):'<span class="ritem-empty">- 내용 없음 -</span>'}</div>`:'';
 
         // 비고/작물상태/고객명 내용에 따른 배경 색상 결정
         // 금액이 0원인 경우만 특수 배경 적용 (실제 거래가 없는 예약/연기/취소 상태)
