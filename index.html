@@ -180,7 +180,7 @@ html{background:#e9e4f5}
 .kw-highlight-blue{font-weight:900;color:#2563eb;background:rgba(59,130,246,0.15);padding:0 3px;border-radius:3px}
 .kw-highlight-red{font-weight:900;color:#dc2626;background:rgba(239,68,68,0.18);padding:0 3px;border-radius:3px}
 .kw-highlight-orange{font-weight:900;color:#ea580c;background:rgba(251,146,60,0.22);padding:0 3px;border-radius:3px}
-.kw-prepaid{font-weight:900;color:#fff;background:#2563eb;padding:1px 5px;border-radius:4px}
+.kw-prepaid{font-weight:900;color:#15803d;background:rgba(34,197,94,0.16);padding:0 3px;border-radius:3px}
 /* 지역 태그 (클릭해서 필터) */
 .region-tag{display:inline-block;background:#dbeafe;color:#2563eb;padding:4px 12px;border-radius:14px;margin-right:5px;margin-bottom:5px;font-weight:800;cursor:pointer;font-size:13px;transition:all 0.15s;border:1.5px solid #93c5fd}
 .region-tag:hover{background:#bfdbfe}
@@ -714,7 +714,7 @@ function renderHcall(r){
   return (plain && plain!=='-')?highlightKeywords(escapeHtml(plain)):'<span class="ritem-empty">- 내용 없음 -</span>';
 }
 
-// 비고란 전용: 기본 강조 + '선수금' 파란 배경
+// 비고란 전용: 기본 강조 + '선수금' 녹색 배경
 function highlightBigo(escapedText){
   return highlightKeywords(escapedText).replace(/선\s*수\s*금/g,m=>`<strong class="kw-prepaid">${m}</strong>`);
 }
